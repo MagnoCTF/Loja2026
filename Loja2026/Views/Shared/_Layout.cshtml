@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - TechStore</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            color: #2d3748;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #1a202c;
+        }
+
+     
+        .navbar {
+            background-color: #1a56db;
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff !important;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 500;
+            padding: 6px 14px !important;
+            border-radius: 6px;
+        }
+
+            .nav-link:hover {
+                color: #ffffff !important;
+                background-color: rgba(255,255,255,0.15);
+            }
+
+   
+        .card {
+            background-color: #ffffff;
+            border: none !important;
+            border-radius: 10px !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+        }
+
+        .card-header.bg-dark {
+            background-color: #1a56db !important;
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+    
+        .table {
+            color: #2d3748;
+        }
+
+        .table-dark {
+            background-color: #1a56db;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #ebf5ff;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #f8fafc;
+        }
+
+        .form-control {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            color: #2d3748;
+        }
+
+            .form-control:focus {
+                border-color: #1a56db;
+                box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+            }
+
+      
+        .btn-primary {
+            background-color: #1a56db;
+            border-color: #1a56db;
+        }
+
+            .btn-primary:hover {
+                background-color: #1e40af;
+                border-color: #1e40af;
+            }
+
+        .btn-success {
+            background-color: #059669;
+            border-color: #059669;
+        }
+
+            .btn-success:hover {
+                background-color: #047857;
+                border-color: #047857;
+            }
+
+        .btn-dark {
+            background-color: #1a202c;
+            border-color: #1a202c;
+        }
+
+            .btn-dark:hover {
+                background-color: #2d3748;
+                border-color: #2d3748;
+            }
+
+      
+        .alert-success {
+            background-color: #ecfdf5;
+            border-color: #059669;
+            color: #065f46;
+        }
+
+        .alert-danger {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+
+        .alert-info {
+            background-color: #eff6ff;
+            border-color: #1a56db;
+            color: #1e40af;
+        }
+
+       
+        .bg-light {
+            background-color: #f8fafc !important;
+        }
+
+        .border-bottom {
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+        .text-muted {
+            color: #718096 !important;
+        }
+
+        .text-success {
+            color: #059669 !important;
+        }
+
+        hr {
+            border-color: #e2e8f0;
+        }
+
+        footer {
+            color: #a0aec0;
+            text-align: center;
+            padding: 24px 0;
+            margin-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                <i class="bi bi-cpu me-2"></i>TechStore
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse"
+                    data-bs-target=".navbar-collapse"
+                    style="border-color:rgba(255,255,255,0.5); color:white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-end">
+                <ul class="navbar-nav gap-1">
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Home")" class="nav-link">
+                            <i class="bi bi-shop me-1"></i> Loja
+                        </a>
+                    </li>
+                    @if (Session["UsuarioLogado"] != null)
+                    {
+                        <li class="nav-item">
+                            <a href="@Url.Action("Index", "Carrinho")" class="nav-link">
+                                <i class="bi bi-cart me-1"></i> Carrinho
+                                @if (Session["Carrinho"] != null)
+                                {
+                                    var carrinho = (List<Loja2026.Models.ItemCarrinho>)Session["Carrinho"];
+                                    if (carrinho.Count > 0)
+                                    {
+                                        <span class="badge bg-danger">@carrinho.Count</span>
+                                    }
+                                }
+                            </a>
+                        </li>
+                        if ((Loja2026.Models.NivelUsuario)Session["NivelUsuario"] == Loja2026.Models.NivelUsuario.Admin ||
+                            (Loja2026.Models.NivelUsuario)Session["NivelUsuario"] == Loja2026.Models.NivelUsuario.Funcionario)
+                        {
+                            <li class="nav-item">
+                                <a href="@Url.Action("Dashboard", "Admin")" class="nav-link">
+                                    <i class="bi bi-speedometer2 me-1"></i> Painel
+                                </a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <span class="nav-link" style="opacity:0.7;">
+                                <i class="bi bi-person-circle me-1"></i> @Session["UsuarioLogado"]
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("Logout", "Admin")" class="nav-link"
+                               style="color:rgba(255,150,150,0.9) !important;">
+                                <i class="bi bi-box-arrow-right me-1"></i> Sair
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a href="@Url.Action("Login", "Admin")" class="nav-link">
+                                <i class="bi bi-person me-1"></i> Entrar
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("Cadastro", "Usuario")" class="nav-link"
+                               style="background-color:rgba(255,255,255,0.2);">
+                                <i class="bi bi-person-plus me-1"></i> Cadastrar
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content mt-3">
+        @RenderBody()
+        <footer>
+            <p>
+                <i class="bi bi-cpu me-2" style="color:#1a56db;"></i>
+                &copy; @DateTime.Now.Year - TechStore. Todos os direitos reservados.
+            </p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

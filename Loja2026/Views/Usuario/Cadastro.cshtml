@@ -1,0 +1,75 @@
+﻿@model Loja2026.Models.Usuario
+@{
+    ViewBag.Title = "Cadastro";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-dark text-white text-center">
+                    <h3 class="my-2">Criar Conta</h3>
+                </div>
+                <div class="card-body p-4">
+
+                    @if (ViewBag.Erro != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Erro</div>
+                    }
+
+                    @using (Html.BeginForm("Cadastro", "Usuario", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Nome Completo</label>
+                                @Html.EditorFor(model => model.nome, new { htmlAttributes = new { @class = "form-control", placeholder = "Seu nome completo" } })
+                                @Html.ValidationMessageFor(model => model.nome, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">E-mail</label>
+                                @Html.EditorFor(model => model.email, new { htmlAttributes = new { @class = "form-control", placeholder = "seu@email.com" } })
+                                @Html.ValidationMessageFor(model => model.email, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Senha</label>
+                                @Html.PasswordFor(model => model.senha, new { @class = "form-control", placeholder = "Crie uma senha" })
+                                @Html.ValidationMessageFor(model => model.senha, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Telefone</label>
+                                @Html.EditorFor(model => model.telefone, new { htmlAttributes = new { @class = "form-control", placeholder = "(11) 99999-9999" } })
+                                @Html.ValidationMessageFor(model => model.telefone, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">CPF</label>
+                                @Html.EditorFor(model => model.cpf, new { htmlAttributes = new { @class = "form-control", placeholder = "000.000.000-00" } })
+                                @Html.ValidationMessageFor(model => model.cpf, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-dark w-100 fw-bold">
+                                    <i class="bi bi-person-plus me-1"></i> Criar Conta
+                                </button>
+                            </div>
+
+                            <div class="col-12 text-center">
+                                <a href="@Url.Action("Login", "Admin")">
+                                    Já tem conta? Faça login
+                                </a>
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

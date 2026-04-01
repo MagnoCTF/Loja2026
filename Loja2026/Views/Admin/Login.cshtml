@@ -1,0 +1,46 @@
+﻿@{
+    ViewBag.Title = "Entrar";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-dark text-white text-center">
+                    <h3 class="my-2">Login</h3>
+                </div>
+                <div class="card-body">
+
+                    @if (ViewBag.Erro != null)
+                    {
+                        <div class="alert alert-danger text-center">@ViewBag.Erro</div>
+                    }
+
+                    @using (Html.BeginForm("Login", "Admin", FormMethod.Post))
+                    {
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">E-mail</label>
+                            <input class="form-control" name="email" type="email"
+                                   placeholder="seu@email.com" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Senha</label>
+                            <input class="form-control" name="senha" type="password"
+                                   placeholder="Sua senha" required />
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-dark btn-block">
+                                Entrar
+                            </button>
+                        </div>
+                    }
+
+                    <div class="text-center mt-3">
+                        <a href="@Url.Action("Cadastro", "Usuario")">Não tem conta? Cadastre-se</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

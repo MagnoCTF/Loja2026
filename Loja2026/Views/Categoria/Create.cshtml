@@ -1,0 +1,65 @@
+﻿@model Loja2026.Models.Categoria
+@{
+    bool isEdit = Model != null && Model.idCategoria > 0;
+    ViewBag.Title = isEdit ? "Editar Categoria" : "Nova Categoria";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h2>
+            <i class="bi @(isEdit ? "bi-pencil-square" : "bi-plus-circle") me-2"></i>
+            @(isEdit ? "Editar Categoria: " + Model.nome : "Cadastrar Nova Categoria")
+        </h2>
+        <a href="@Url.Action("Index", "Categoria")" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Voltar para a Lista
+        </a>
+    </div>
+
+ 
+    @if (ViewBag.Erro != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Erro</div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            @using (Html.BeginForm(null, null, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+             
+                if (isEdit)
+                {
+                    @Html.HiddenFor(model => model.idCategoria)
+                }
+
+                <div class="row g-3">
+
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Nome da Categoria</label>
+                        @Html.EditorFor(model => model.nome, new { htmlAttributes = new { @class = "form-control", placeholder = "Ex: Camisetas" } })
+                        @Html.ValidationMessageFor(model => model.nome, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Descrição</label>
+                        @Html.TextAreaFor(model => model.descricao, new { @class = "form-control", rows = "4", placeholder = "Descreva a categoria..." })
+                        @Html.ValidationMessageFor(model => model.descricao, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="col-12 mt-4 text-end">
+                        <a href="@Url.Action("Index", "Categoria")" class="btn btn-secondary me-2">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn @(isEdit ? "btn-warning" : "btn-success") px-5 fw-bold">
+                            <i class="bi bi-save me-1"></i>
+                            @(isEdit ? "Atualizar Categoria" : "Salvar Categoria")
+                        </button>
+                    </div>
+
+                </div>
+            }
+        </div>
+    </div>
+</div>

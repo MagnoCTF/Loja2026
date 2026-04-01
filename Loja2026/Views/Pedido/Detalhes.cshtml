@@ -1,0 +1,181 @@
+﻿@model Loja2026.Models.Pedido
+@{
+    ViewBag.Title = "Detalhes do Pedido";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+        <h2><i class="bi bi-receipt me-2"></i>Pedido #@Model.idPedido</h2>
+        <a href="@Url.Action("Index", "Pedido")" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Voltar para a Lista
+        </a>
+    </div>
+
+    @if (ViewBag.Erro != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Erro</div>
+    }
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Informações do Pedido</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless table-sm">
+                        <tr>
+                            <th>Nº Pedido:</th>
+                            <td><span class="badge bg-dark">#@Model.idPedido</span></td>
+                        </tr>
+                        <tr>
+                            <th>Cliente:</th>
+                            <td class="fw-bold">@Model.Usuario.nome</td>
+                        </tr>
+                        <tr>
+                            <th>E-mail:</th>
+                            <td>@Model.Usuario.email</td>
+                        </tr>
+                        <tr>
+                            <th>Data:</th>
+                            <td>@Model.data_pedido.ToString("dd/MM/yyyy HH:mm")</td>
+                        </tr>
+                        <tr>
+                            <th>Valor Total:</th>
+                            <td class="text-success fw-bold fs-5">
+                                R$ @Model.valor_total.ToString("N2")
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-gear me-2"></i>Gerenciar Status</h5>
+                </div>
+                <div class="card-body">
+
+                    <h6 class="fw-bold mb-2">Status do Pedido</h6>
+                    @using (Html.BeginForm("AtualizarStatus", "Pedido", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.idPedido" />
+                        <div class="d-flex align-items-center mb-3">
+                            <select name="status" class="form-control me-2">
+                                @foreach (Loja2026.Models.StatusPedido status in Enum.GetValues(typeof(Loja2026.Models.StatusPedido)))
+                                {
+                                    if (Model.status == status)
+                                    {
+                                        <option value="@((int)status)" selected>@status</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@((int)status)">@status</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check2"></i> Atualizar
+                            </button>
+                        </div>
+                    }
+
+                    <hr />
+
+             
+                    <h6 class="fw-bold mb-2">Status do Pagamento</h6>
+                    @using (Html.BeginForm("AtualizarStatusPagamento", "Pedido", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.idPedido" />
+                        <div class="d-flex align-items-center mb-3">
+                            <select name="statusPagamento" class="form-control me-2">
+                                @foreach (Loja2026.Models.StatusPagamento status in Enum.GetValues(typeof(Loja2026.Models.StatusPagamento)))
+                                {
+                                    if (Model.Pagamento.status_pagamento == status)
+                                    {
+                                        <option value="@((int)status)" selected>@status</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@((int)status)">@status</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check2"></i> Atualizar
+                            </button>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <table class="table table-borderless table-sm">
+                        <tr>
+                            <th>Forma de Pagamento:</th>
+                            <td><span class="badge bg-secondary">@Model.Pagamento.forma_pagamento</span></td>
+                        </tr>
+                        <tr>
+                            <th>Data do Pagamento:</th>
+                            <td>@Model.Pagamento.data_pagamento.ToString("dd/MM/yyyy HH:mm")</td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+  
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Itens do Pedido</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th width="80">Foto</th>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Preço Unit.</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ItensPedido)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@Url.Content(item.Produto.imagemUrl)"
+                                     style="width:60px; height:60px; object-fit:cover;"
+                                     class="img-thumbnail" />
+                            </td>
+                            <td class="fw-bold">@item.Produto.nome</td>
+                            <td>@item.quantidade</td>
+                            <td>R$ @item.preco_unitario.ToString("N2")</td>
+                            <td class="text-success fw-bold">
+                                R$ @((item.quantidade * item.preco_unitario).ToString("N2"))
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <td colspan="4" class="text-end fw-bold fs-5">Total:</td>
+                        <td class="text-success fw-bold fs-5">
+                            R$ @Model.valor_total.ToString("N2")
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+</div>

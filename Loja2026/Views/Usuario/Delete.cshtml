@@ -1,0 +1,114 @@
+﻿@model Loja2026.Models.Usuario
+@{
+    ViewBag.Title = "Excluir Usuário";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h2 class="text-danger">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> Excluir Usuário
+        </h2>
+        <a href="@Url.Action("Index", "Usuario")" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Voltar para a Lista
+        </a>
+    </div>
+
+    @if (ViewBag.Erro != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Erro</div>
+    }
+
+    <div class="alert alert-danger shadow-sm border-0">
+        <h4 class="alert-heading">Tem certeza que deseja excluir este usuário?</h4>
+        <p>Esta ação não poderá ser desfeita e o registro será apagado permanentemente do banco de dados.</p>
+
+        @if (Model.Pedidos.Count > 0)
+        {
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                <strong>Atenção!</strong> Este usuário possui
+                <strong>@Model.Pedidos.Count pedido(s)</strong> vinculado(s).
+                Não será possível excluí-lo enquanto houver pedidos associados!
+            </div>
+        }
+
+        <hr />
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <table class="table table-borderless table-sm">
+                    <tr>
+                        <th width="150" class="text-end">ID:</th>
+                        <td><span class="badge bg-dark">@Model.idUsuario</span></td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Nome:</th>
+                        <td class="fw-bold fs-5">@Model.nome</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">E-mail:</th>
+                        <td>@Model.email</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Telefone:</th>
+                        <td>@Model.telefone</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">CPF:</th>
+                        <td>@Model.cpf</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Nível:</th>
+                        <td>
+                            @if (Model.nivel_usuario == Loja2026.Models.NivelUsuario.Admin)
+                            {
+                                <span class="badge bg-danger">Admin</span>
+                            }
+                            else if (Model.nivel_usuario == Loja2026.Models.NivelUsuario.Funcionario)
+                            {
+                                <span class="badge bg-warning text-dark">Funcionario</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary">Cliente</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Pedidos:</th>
+                        <td>
+                            <span class="badge bg-primary">
+                                @Model.Pedidos.Count pedido(s)
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-4 text-end">
+            @using (Html.BeginForm("Delete", "Usuario", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.idUsuario)
+
+                <a href="@Url.Action("Index", "Usuario")" class="btn btn-secondary px-4 me-2">
+                    <i class="bi bi-x-circle me-1"></i> Cancelar
+                </a>
+
+                if (Model.Pedidos.Count > 0)
+                {
+                    <button type="submit" class="btn btn-danger px-5 fw-bold" disabled>
+                        <i class="bi bi-trash me-1"></i> Não é possível excluir
+                    </button>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-danger px-5 fw-bold">
+                        <i class="bi bi-trash me-1"></i> Sim, Excluir Definitivamente
+                    </button>
+                }
+            }
+        </div>
+    </div>
+</div>

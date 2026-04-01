@@ -1,0 +1,111 @@
+﻿@model List<Loja2026.Models.ItemCarrinho>
+@{
+    ViewBag.Title = "Meu Carrinho";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+        <h2><i class="bi bi-cart me-2"></i>Meu Carrinho</h2>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Continuar Comprando
+        </a>
+    </div>
+
+    @if (ViewBag.Erro != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Erro</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info text-center">
+            <i class="bi bi-cart-x me-2"></i>
+            Seu carrinho está vazio!
+            <a href="@Url.Action("Index", "Home")" class="alert-link ms-2">
+                Ver produtos
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th width="80">Foto</th>
+                                <th>Produto</th>
+                                <th width="150">Preço Unit.</th>
+                                <th width="150">Quantidade</th>
+                                <th width="150">Subtotal</th>
+                                <th width="100" class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@Url.Content(item.imagemUrl)"
+                                             style="width:60px; height:60px; object-fit:cover;"
+                                             class="img-thumbnail" />
+                                    </td>
+                                    <td class="fw-bold">@item.nomeProduto</td>
+                                    <td class="text-success fw-bold">
+                                        R$ @item.preco.ToString("N2")
+                                    </td>
+                                    <td>
+                                        @using (Html.BeginForm("AtualizarQuantidade", "Carrinho", FormMethod.Post))
+                                        {
+                                            <input type="hidden" name="idProduto" value="@item.idProduto" />
+                                            <div class="d-flex align-items-center">
+                                                <input type="number" name="quantidade"
+                                                       value="@item.quantidade"
+                                                       min="1" max="99"
+                                                       class="form-control form-control-sm me-2"
+                                                       style="width:70px;" />
+                                                <button type="submit" class="btn btn-sm btn-outline-dark">
+                                                    <i class="bi bi-arrow-clockwise"></i>
+                                                </button>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td class="fw-bold">
+                                        R$ @item.subtotal.ToString("N2")
+                                    </td>
+                                    <td class="text-center">
+                                        @using (Html.BeginForm("Remover", "Carrinho", FormMethod.Post))
+                                        {
+                                            <input type="hidden" name="idProduto" value="@item.idProduto" />
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="4" class="text-end fw-bold fs-5">Total:</td>
+                                <td class="text-success fw-bold fs-5">
+                                    R$ @Model.Sum(i => i.subtotal).ToString("N2")
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 text-end">
+            <a href="@Url.Action("Finalizar", "Carrinho")" class="btn btn-success btn-lg px-5 fw-bold">
+                <i class="bi bi-credit-card me-2"></i> Finalizar Pedido
+            </a>
+        </div>
+    }
+
+</div>
