@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Loja2026.Models;
+using Loja2026.Filtros;
+using Loja2026.Helpers;
 
 namespace Loja2026.Controllers
 {
@@ -11,12 +13,10 @@ namespace Loja2026.Controllers
     {
         private LojaContext db = new LojaContext();
 
-       
+     
+        [FiltroAcesso]
         public ActionResult Index(string busca)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] != NivelUsuario.Admin)
                 return RedirectToAction("Index", "Home");
 
@@ -40,7 +40,6 @@ namespace Loja2026.Controllers
             }
         }
 
-
         public ActionResult Cadastro()
         {
             if (Session["UsuarioLogado"] != null)
@@ -49,6 +48,7 @@ namespace Loja2026.Controllers
             return View();
         }
 
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Cadastro(Usuario usuario)
@@ -64,6 +64,8 @@ namespace Loja2026.Controllers
                         return View(usuario);
                     }
 
+                    
+                    usuario.senha = CriptoHelper.HashSHA256(usuario.senha);
                     usuario.nivel_usuario = NivelUsuario.Cliente;
 
                     db.Usuarios.Add(usuario);
@@ -84,26 +86,22 @@ namespace Loja2026.Controllers
             return View(usuario);
         }
 
-
+       
+        [FiltroAcesso]
         public ActionResult Create()
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] != NivelUsuario.Admin)
                 return RedirectToAction("Index", "Home");
 
             return View();
         }
 
-  
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [FiltroAcesso]
         public ActionResult Create(Usuario usuario)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 if (ModelState.IsValid)
@@ -114,6 +112,9 @@ namespace Loja2026.Controllers
                         ViewBag.Erro = "Este e-mail já está cadastrado!";
                         return View(usuario);
                     }
+
+                    // Aplica hash na senha antes de salvar
+                    usuario.senha = CriptoHelper.HashSHA256(usuario.senha);
 
                     db.Usuarios.Add(usuario);
                     db.SaveChanges();
@@ -128,12 +129,10 @@ namespace Loja2026.Controllers
             return View(usuario);
         }
 
-    
+        
+        [FiltroAcesso]
         public ActionResult Edit(int? id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] != NivelUsuario.Admin)
                 return RedirectToAction("Index", "Home");
 
@@ -156,13 +155,12 @@ namespace Loja2026.Controllers
             }
         }
 
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [FiltroAcesso]
         public ActionResult Edit(Usuario usuario)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 if (ModelState.IsValid)
@@ -175,8 +173,9 @@ namespace Loja2026.Controllers
                     usuarioOriginal.cpf = usuario.cpf;
                     usuarioOriginal.nivel_usuario = usuario.nivel_usuario;
 
+                    
                     if (!string.IsNullOrEmpty(usuario.senha))
-                        usuarioOriginal.senha = usuario.senha;
+                        usuarioOriginal.senha = CriptoHelper.HashSHA256(usuario.senha);
 
                     db.SaveChanges();
                     return RedirectToAction("Index");
@@ -190,12 +189,9 @@ namespace Loja2026.Controllers
             return View("Create", usuario);
         }
 
-
+        [FiltroAcesso]
         public ActionResult Delete(int? id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] != NivelUsuario.Admin)
                 return RedirectToAction("Index", "Home");
 
@@ -220,11 +216,9 @@ namespace Loja2026.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [FiltroAcesso]
         public ActionResult DeleteConfirmed(int id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 Usuario usuario = db.Usuarios.Find(id);

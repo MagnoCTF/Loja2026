@@ -1,0 +1,74 @@
+﻿@model Loja2026.Models.Pedido
+@{
+    ViewBag.Title = "Excluir Pedido";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+        <h2 class="text-danger">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> Excluir Pedido
+        </h2>
+        <a href="@Url.Action("Index", "Pedido")" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Voltar para a Lista
+        </a>
+    </div>
+
+    @if (ViewBag.Erro != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Erro</div>
+    }
+
+    <div class="alert alert-danger shadow-sm border-0">
+        <h4 class="alert-heading">Tem certeza que deseja excluir este pedido?</h4>
+        <p>Esta ação não poderá ser desfeita. O pedido, seus itens e o pagamento serão apagados permanentemente do banco de dados.</p>
+
+        <hr />
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <table class="table table-borderless table-sm">
+                    <tr>
+                        <th width="150" class="text-end">Nº Pedido:</th>
+                        <td><span class="badge bg-dark">#@Model.idPedido</span></td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Cliente:</th>
+                        <td class="fw-bold">@Model.Usuario.nome</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Data:</th>
+                        <td>@Model.data_pedido.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Status:</th>
+                        <td><span class="badge bg-warning text-dark">@Model.status</span></td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Valor Total:</th>
+                        <td class="text-success fw-bold">R$ @Model.valor_total.ToString("N2")</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Itens:</th>
+                        <td><span class="badge bg-primary">@Model.ItensPedido.Count item(s)</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-4 text-end">
+            @using (Html.BeginForm("Delete", "Pedido", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.idPedido)
+
+                <a href="@Url.Action("Index", "Pedido")" class="btn btn-secondary px-4 me-2">
+                    <i class="bi bi-x-circle me-1"></i> Cancelar
+                </a>
+                <button type="submit" class="btn btn-danger px-5 fw-bold">
+                    <i class="bi bi-trash me-1"></i> Sim, Excluir Definitivamente
+                </button>
+            }
+        </div>
+    </div>
+</div>

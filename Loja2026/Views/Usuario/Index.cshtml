@@ -16,7 +16,6 @@
         <div class="alert alert-danger">@ViewBag.Erro</div>
     }
 
-
     <div class="card shadow-sm mb-4 border-0 bg-light">
         <div class="card-body">
             @using (Html.BeginForm("Index", "Usuario", FormMethod.Get))
@@ -38,7 +37,6 @@
             }
         </div>
     </div>
-
 
     <div class="card shadow-sm border-0">
         <div class="card-body p-0">
@@ -70,8 +68,16 @@
                                 <tr>
                                     <td class="fw-bold">@usuario.nome</td>
                                     <td>@usuario.email</td>
-                                    <td>@usuario.telefone</td>
-                                    <td>@usuario.cpf</td>
+                                    <td>
+                                        @(usuario.telefone != null && usuario.telefone.Length == 11 ?
+                                          "(" + usuario.telefone.Substring(0,2) + ") " + usuario.telefone.Substring(2,5) + "-" + usuario.telefone.Substring(7,4)
+                                          : usuario.telefone)
+                                    </td>
+                                    <td>
+                                        @(usuario.cpf != null && usuario.cpf.Length == 11 ?
+                                          usuario.cpf.Substring(0,3) + "." + usuario.cpf.Substring(3,3) + "." + usuario.cpf.Substring(6,3) + "-" + usuario.cpf.Substring(9,2)
+                                          : usuario.cpf)
+                                    </td>
                                     <td>
                                         @if (usuario.nivel_usuario == Loja2026.Models.NivelUsuario.Admin)
                                         {

@@ -134,9 +134,11 @@
     <Compile Include="Controllers\PedidoController.cs" />
     <Compile Include="Controllers\ProdutoController.cs" />
     <Compile Include="Controllers\UsuarioController.cs" />
+    <Compile Include="Filtros\FiltroAcesso.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\CriptoHelper.cs" />
     <Compile Include="Migrations\202603281304203_Inicial.cs" />
     <Compile Include="Migrations\202603281304203_Inicial.Designer.cs">
       <DependentUpon>202603281304203_Inicial.cs</DependentUpon>
@@ -148,6 +150,10 @@
     <Compile Include="Migrations\202603311646053_AlterarTelefone.cs" />
     <Compile Include="Migrations\202603311646053_AlterarTelefone.Designer.cs">
       <DependentUpon>202603311646053_AlterarTelefone.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202604282102430_AlterarCPFTelefone.cs" />
+    <Compile Include="Migrations\202604282102430_AlterarCPFTelefone.Designer.cs">
+      <DependentUpon>202604282102430_AlterarCPFTelefone.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Categoria.cs" />
@@ -231,6 +237,7 @@
     <Content Include="Views\Carrinho\Confirmacao.cshtml" />
     <Content Include="Views\Pedido\Index.cshtml" />
     <Content Include="Views\Pedido\Detalhes.cshtml" />
+    <Content Include="Views\Pedido\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -271,6 +278,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202603311646053_AlterarTelefone.resx">
       <DependentUpon>202603311646053_AlterarTelefone.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202604282102430_AlterarCPFTelefone.resx">
+      <DependentUpon>202604282102430_AlterarCPFTelefone.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

@@ -4,19 +4,17 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Loja2026.Models;
+using Loja2026.Filtros;
 
 namespace Loja2026.Controllers
 {
+    [FiltroAcesso]
     public class CategoriaController : Controller
     {
         private LojaContext db = new LojaContext();
 
-
         public ActionResult Index(string busca)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
                 return RedirectToAction("Index", "Home");
 
@@ -40,25 +38,20 @@ namespace Loja2026.Controllers
             }
         }
 
+      
         public ActionResult Create()
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
                 return RedirectToAction("Index", "Home");
 
             return View();
         }
 
-  
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Categoria categoria)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 if (ModelState.IsValid)
@@ -76,11 +69,11 @@ namespace Loja2026.Controllers
             return View(categoria);
         }
 
-
+    
         public ActionResult Edit(int? id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
+            if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
+                return RedirectToAction("Index", "Home");
 
             if (id == null)
                 return new HttpStatusCodeResult(System.Net.HttpStatusCode.BadRequest);
@@ -101,14 +94,11 @@ namespace Loja2026.Controllers
             }
         }
 
-
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Categoria categoria)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 if (ModelState.IsValid)
@@ -130,11 +120,11 @@ namespace Loja2026.Controllers
             return View("Create", categoria);
         }
 
-     
+   
         public ActionResult Delete(int? id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
+            if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
+                return RedirectToAction("Index", "Home");
 
             if (id == null)
                 return new HttpStatusCodeResult(System.Net.HttpStatusCode.BadRequest);
@@ -155,14 +145,11 @@ namespace Loja2026.Controllers
             }
         }
 
-        // POST: /Categoria/Delete/5
+  
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 Categoria categoria = db.Categorias.Find(id);

@@ -13,7 +13,6 @@
         </a>
     </div>
 
-
     @if (ViewBag.Erro != null)
     {
         <div class="alert alert-danger">@ViewBag.Erro</div>
@@ -22,22 +21,29 @@
     <div class="alert alert-danger shadow-sm border-0">
         <h4 class="alert-heading">Tem certeza que deseja excluir este produto?</h4>
         <p>Esta ação não poderá ser desfeita e o registro será apagado permanentemente do banco de dados.</p>
+
+        @if (ViewBag.TemPedidos == true)
+        {
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                <strong>Atenção!</strong> Este produto possui pedidos vinculados.
+                Não é possível excluí-lo enquanto houver pedidos associados!
+            </div>
+        }
+
         <hr />
 
         <div class="row align-items-center mt-4">
-
- 
             <div class="col-md-3 text-center mb-3">
                 @if (!string.IsNullOrEmpty(Model.imagemUrl))
                 {
                     <img src="@Url.Content(Model.imagemUrl)"
                          class="img-fluid rounded shadow-sm border"
-                         style="max-height:200px; object-fit:cover;"
+                         style="max-height: 200px; object-fit:cover;"
                          alt="@Model.nome" />
                 }
             </div>
 
-   
             <div class="col-md-9">
                 <table class="table table-borderless table-sm">
                     <tr>
@@ -77,9 +83,19 @@
                 <a href="@Url.Action("Index", "Produto")" class="btn btn-secondary px-4 me-2">
                     <i class="bi bi-x-circle me-1"></i> Cancelar
                 </a>
-                <button type="submit" class="btn btn-danger px-5 fw-bold">
-                    <i class="bi bi-trash me-1"></i> Sim, Excluir Definitivamente
-                </button>
+
+                if (ViewBag.TemPedidos == true)
+                {
+                    <button type="submit" class="btn btn-danger px-5 fw-bold" disabled>
+                        <i class="bi bi-trash me-1"></i> Não é possível excluir
+                    </button>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-danger px-5 fw-bold">
+                        <i class="bi bi-trash me-1"></i> Sim, Excluir Definitivamente
+                    </button>
+                }
             }
         </div>
     </div>

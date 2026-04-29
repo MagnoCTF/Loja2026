@@ -37,15 +37,15 @@ namespace Loja2026.Models
         [Display(Name = "Senha")]
         public string senha { get; set; }
 
-        [StringLength(15)]
-        [RegularExpression(@"^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$",
-            ErrorMessage = "Telefone inválido. Use o formato (11) 99999-9999")]
+        [StringLength(11)]
+        [RegularExpression(@"^\d{11}$",
+            ErrorMessage = "Telefone inválido. Digite apenas os 11 números. Ex: 11999999999")]
         [Display(Name = "Telefone")]
         public string telefone { get; set; }
 
-        [StringLength(14)]
-        [RegularExpression(@"^\d{3}\.\d{3}\.\d{3}-\d{2}$",
-            ErrorMessage = "CPF inválido. Use o formato 000.000.000-00")]
+        [StringLength(11)]
+        [RegularExpression(@"^\d{11}$",
+            ErrorMessage = "CPF inválido. Digite apenas os 11 números. Ex: 12345678901")]
         [Display(Name = "CPF")]
         public string cpf { get; set; }
 
@@ -53,7 +53,7 @@ namespace Loja2026.Models
         [Display(Name = "Nível")]
         public NivelUsuario nivel_usuario { get; set; }
 
-      
+
         public virtual ICollection<Pedido> Pedidos { get; set; }
     }
 }

@@ -1,23 +1,20 @@
-﻿using Loja2026.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using static System.Net.Mime.MediaTypeNames;
+using Loja2026.Models;
+using Loja2026.Filtros;
 
 namespace Loja2026.Controllers
 {
+    [FiltroAcesso]
     public class ProdutoController : Controller
     {
         private LojaContext db = new LojaContext();
 
-
         public ActionResult Index(string busca)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
                 return RedirectToAction("Index", "Home");
 
@@ -43,9 +40,6 @@ namespace Loja2026.Controllers
 
         public ActionResult Create()
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
                 return RedirectToAction("Index", "Home");
 
@@ -61,13 +55,11 @@ namespace Loja2026.Controllers
             }
         }
 
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Produto produto, HttpPostedFileBase fotoUpload)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 if (ModelState.IsValid)
@@ -82,7 +74,7 @@ namespace Loja2026.Controllers
                     }
                     else
                     {
-                        produto.imagemUrl = "~/Content/images/default.jpg";
+                        produto.imagemUrl = "https://placehold.co/300x300?text=Sem+Foto";
                     }
 
                     db.Produtos.Add(produto);
@@ -99,11 +91,11 @@ namespace Loja2026.Controllers
             return View(produto);
         }
 
-
+   
         public ActionResult Edit(int? id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
+            if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
+                return RedirectToAction("Index", "Home");
 
             if (id == null)
                 return new HttpStatusCodeResult(System.Net.HttpStatusCode.BadRequest);
@@ -125,13 +117,11 @@ namespace Loja2026.Controllers
             }
         }
 
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Produto produto, HttpPostedFileBase fotoUpload)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             ModelState.Remove("imagemUrl");
 
             try
@@ -168,11 +158,11 @@ namespace Loja2026.Controllers
             return View("Create", produto);
         }
 
-
+       
         public ActionResult Delete(int? id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
+            if ((NivelUsuario)Session["NivelUsuario"] == NivelUsuario.Cliente)
+                return RedirectToAction("Index", "Home");
 
             if (id == null)
                 return new HttpStatusCodeResult(System.Net.HttpStatusCode.BadRequest);
@@ -184,6 +174,10 @@ namespace Loja2026.Controllers
                 if (produto == null)
                     return HttpNotFound();
 
+              
+                ViewBag.TemPedidos = db.ItensPedido
+                    .Any(i => i.Produto_idProduto == produto.idProduto);
+
                 return View(produto);
             }
             catch (Exception ex)
@@ -193,14 +187,11 @@ namespace Loja2026.Controllers
             }
         }
 
-    
+       
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
-            if (Session["UsuarioLogado"] == null)
-                return RedirectToAction("Login", "Admin");
-
             try
             {
                 Produto produto = db.Produtos.Find(id);

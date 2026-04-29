@@ -51,11 +51,19 @@
                     </tr>
                     <tr>
                         <th class="text-end">Telefone:</th>
-                        <td>@Model.telefone</td>
+                        <td>
+                            @(Model.telefone != null && Model.telefone.Length == 11 ?
+                              "(" + Model.telefone.Substring(0,2) + ") " + Model.telefone.Substring(2,5) + "-" + Model.telefone.Substring(7,4)
+                              : Model.telefone)
+                        </td>
                     </tr>
                     <tr>
                         <th class="text-end">CPF:</th>
-                        <td>@Model.cpf</td>
+                        <td>
+                            @(Model.cpf != null && Model.cpf.Length == 11 ?
+                              Model.cpf.Substring(0,3) + "." + Model.cpf.Substring(3,3) + "." + Model.cpf.Substring(6,3) + "-" + Model.cpf.Substring(9,2)
+                              : Model.cpf)
+                        </td>
                     </tr>
                     <tr>
                         <th class="text-end">Nível:</th>
