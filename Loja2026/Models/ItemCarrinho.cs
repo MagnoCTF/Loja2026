@@ -12,8 +12,8 @@ namespace Loja2026.Models
         public decimal preco { get; set; }
         public int quantidade { get; set; }
         public string imagemUrl { get; set; }
+        public int estoque { get; set; }
 
-    
         public decimal subtotal
         {
             get { return preco * quantidade; }

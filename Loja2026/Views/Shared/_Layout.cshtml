@@ -168,10 +168,10 @@
     <nav class="navbar navbar-expand-sm">
         <div class="container">
             <a class="navbar-brand" href="@Url.Action("Index", "Home")">
-                <i class="bi bi-cpu me-2"></i>TechStore
+                <i class="bi bi-cpu me-2" aria-hidden="true"></i>TechStore
             </a>
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse"
-                    data-bs-target=".navbar-collapse"
+                    data-bs-target=".navbar-collapse" aria-label="Abrir menu de navegação"
                     style="border-color:rgba(255,255,255,0.5); color:white;">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -241,7 +241,7 @@
         @RenderBody()
         <footer>
             <p>
-                <i class="bi bi-cpu me-2" style="color:#1a56db;"></i>
+                <i class="bi bi-cpu me-2" style="color:#1a56db;" aria-hidden="true"></i>
                 &copy; @DateTime.Now.Year - TechStore. Todos os direitos reservados.
             </p>
         </footer>

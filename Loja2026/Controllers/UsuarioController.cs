@@ -13,7 +13,6 @@ namespace Loja2026.Controllers
     {
         private LojaContext db = new LojaContext();
 
-     
         [FiltroAcesso]
         public ActionResult Index(string busca)
         {
@@ -48,7 +47,6 @@ namespace Loja2026.Controllers
             return View();
         }
 
-       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Cadastro(Usuario usuario)
@@ -64,7 +62,6 @@ namespace Loja2026.Controllers
                         return View(usuario);
                     }
 
-                    
                     usuario.senha = CriptoHelper.HashSHA256(usuario.senha);
                     usuario.nivel_usuario = NivelUsuario.Cliente;
 
@@ -86,7 +83,6 @@ namespace Loja2026.Controllers
             return View(usuario);
         }
 
-       
         [FiltroAcesso]
         public ActionResult Create()
         {
@@ -96,7 +92,6 @@ namespace Loja2026.Controllers
             return View();
         }
 
-       
         [HttpPost]
         [ValidateAntiForgeryToken]
         [FiltroAcesso]
@@ -113,7 +108,6 @@ namespace Loja2026.Controllers
                         return View(usuario);
                     }
 
-                    // Aplica hash na senha antes de salvar
                     usuario.senha = CriptoHelper.HashSHA256(usuario.senha);
 
                     db.Usuarios.Add(usuario);
@@ -129,7 +123,6 @@ namespace Loja2026.Controllers
             return View(usuario);
         }
 
-        
         [FiltroAcesso]
         public ActionResult Edit(int? id)
         {
@@ -155,7 +148,6 @@ namespace Loja2026.Controllers
             }
         }
 
-       
         [HttpPost]
         [ValidateAntiForgeryToken]
         [FiltroAcesso]
@@ -173,7 +165,6 @@ namespace Loja2026.Controllers
                     usuarioOriginal.cpf = usuario.cpf;
                     usuarioOriginal.nivel_usuario = usuario.nivel_usuario;
 
-                    
                     if (!string.IsNullOrEmpty(usuario.senha))
                         usuarioOriginal.senha = CriptoHelper.HashSHA256(usuario.senha);
 
@@ -198,6 +189,13 @@ namespace Loja2026.Controllers
             if (id == null)
                 return new HttpStatusCodeResult(System.Net.HttpStatusCode.BadRequest);
 
+            // Impede que o admin exclua a si mesmo
+            if (id == (int)Session["IdUsuario"])
+            {
+                TempData["Erro"] = "Você não pode excluir seu próprio usuário.";
+                return RedirectToAction("Index");
+            }
+
             try
             {
                 Usuario usuario = db.Usuarios.Find(id);
@@ -219,6 +217,13 @@ namespace Loja2026.Controllers
         [FiltroAcesso]
         public ActionResult DeleteConfirmed(int id)
         {
+            // Dupla verificação no POST também, evitando requisições diretas
+            if (id == (int)Session["IdUsuario"])
+            {
+                TempData["Erro"] = "Você não pode excluir seu próprio usuário.";
+                return RedirectToAction("Index");
+            }
+
             try
             {
                 Usuario usuario = db.Usuarios.Find(id);

@@ -6,11 +6,16 @@
 <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
-        <h2><i class="bi bi-cart me-2"></i>Meu Carrinho</h2>
+        <h2><i class="bi bi-cart me-2" aria-hidden="true"></i>Meu Carrinho</h2>
         <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i> Continuar Comprando
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Continuar Comprando
         </a>
     </div>
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Erro"]</div>
+    }
 
     @if (ViewBag.Erro != null)
     {
@@ -20,7 +25,7 @@
     @if (Model.Count == 0)
     {
         <div class="alert alert-info text-center">
-            <i class="bi bi-cart-x me-2"></i>
+            <i class="bi bi-cart-x me-2" aria-hidden="true"></i>
             Seu carrinho está vazio!
             <a href="@Url.Action("Index", "Home")" class="alert-link ms-2">
                 Ver produtos
@@ -49,6 +54,7 @@
                                 <tr>
                                     <td>
                                         <img src="@Url.Content(item.imagemUrl)"
+                                             alt="@item.nomeProduto"
                                              style="width:60px; height:60px; object-fit:cover;"
                                              class="img-thumbnail" />
                                     </td>
@@ -59,15 +65,18 @@
                                     <td>
                                         @using (Html.BeginForm("AtualizarQuantidade", "Carrinho", FormMethod.Post))
                                         {
+                                            @Html.AntiForgeryToken()
                                             <input type="hidden" name="idProduto" value="@item.idProduto" />
                                             <div class="d-flex align-items-center">
+                                                <label for="qtd_@item.idProduto" class="visually-hidden">Quantidade de @item.nomeProduto</label>
                                                 <input type="number" name="quantidade"
+                                                       id="qtd_@item.idProduto"
                                                        value="@item.quantidade"
-                                                       min="1" max="99"
+                                                       min="1" max="@item.estoque"
                                                        class="form-control form-control-sm me-2"
                                                        style="width:70px;" />
-                                                <button type="submit" class="btn btn-sm btn-outline-dark">
-                                                    <i class="bi bi-arrow-clockwise"></i>
+                                                <button type="submit" class="btn btn-sm btn-outline-dark" aria-label="Atualizar quantidade de @item.nomeProduto">
+                                                    <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
                                                 </button>
                                             </div>
                                         }
@@ -78,9 +87,10 @@
                                     <td class="text-center">
                                         @using (Html.BeginForm("Remover", "Carrinho", FormMethod.Post))
                                         {
+                                            @Html.AntiForgeryToken()
                                             <input type="hidden" name="idProduto" value="@item.idProduto" />
-                                            <button type="submit" class="btn btn-sm btn-danger">
-                                                <i class="bi bi-trash"></i>
+                                            <button type="submit" class="btn btn-sm btn-danger" aria-label="Remover @item.nomeProduto do carrinho">
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
                                             </button>
                                         }
                                     </td>
@@ -103,7 +113,7 @@
 
         <div class="mt-4 text-end">
             <a href="@Url.Action("Finalizar", "Carrinho")" class="btn btn-success btn-lg px-5 fw-bold">
-                <i class="bi bi-credit-card me-2"></i> Finalizar Pedido
+                <i class="bi bi-credit-card me-2" aria-hidden="true"></i> Finalizar Pedido
             </a>
         </div>
     }
